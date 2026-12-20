@@ -1,0 +1,344 @@
+[
+  {
+    "name": "numpy",
+    "importName": "numpy",
+    "version": "2.2.5",
+    "desc": "أساس الحوسبة الرقمية والمصفوفات، ويُستخدم في أعمال البيانات والذكاء الاصطناعي.",
+    "bytes": 2823762,
+    "deps": [],
+    "totalBytes": 2823762,
+    "files": [
+      "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl"
+    ],
+    "descEn": "The foundation of numeric computing and arrays, used across data and AI work."
+  },
+  {
+    "name": "pandas",
+    "importName": "pandas",
+    "version": "2.3.3",
+    "desc": "تحليل البيانات الجدولية وتنظيفها (DataFrame): قراءة CSV والتصفية والتجميع والتصدير.",
+    "bytes": 4493372,
+    "deps": [
+      {
+        "name": "numpy",
+        "bytes": 2823762
+      },
+      {
+        "name": "python-dateutil",
+        "bytes": 229892
+      },
+      {
+        "name": "pytz",
+        "bytes": 509225
+      },
+      {
+        "name": "six",
+        "bytes": 11050
+      }
+    ],
+    "totalBytes": 8067301,
+    "files": [
+      "pandas-2.3.3-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+      "pytz-2025.2-py2.py3-none-any.whl",
+      "six-1.17.0-py2.py3-none-any.whl"
+    ],
+    "descEn": "Analyzing and cleaning tabular data (DataFrame): reading CSV, filtering, grouping and exporting."
+  },
+  {
+    "name": "openpyxl",
+    "importName": "openpyxl",
+    "version": "3.1.5",
+    "kind": "wheel",
+    "desc": "قراءة ملفات Excel (.xlsx) وكتابتها مع pandas عبر read_excel وto_excel.",
+    "descEn": "Reading and writing Excel (.xlsx) files with pandas via read_excel and to_excel.",
+    "bytes": 250910,
+    "deps": [
+      {
+        "name": "et_xmlfile",
+        "bytes": 18059
+      }
+    ],
+    "totalBytes": 268969,
+    "files": [
+      "openpyxl-3.1.5-py2.py3-none-any.whl",
+      "et_xmlfile-2.0.0-py3-none-any.whl"
+    ]
+  },
+  {
+    "name": "matplotlib",
+    "importName": "matplotlib",
+    "version": "3.8.4",
+    "desc": "رسم المخططات الخطية والأعمدة والتوزيعات، وتظهر النتائج أسفل الخلية.",
+    "bytes": 6664081,
+    "deps": [
+      {
+        "name": "contourpy",
+        "bytes": 117168
+      },
+      {
+        "name": "cycler",
+        "bytes": 8321
+      },
+      {
+        "name": "fonttools",
+        "bytes": 1089800
+      },
+      {
+        "name": "kiwisolver",
+        "bytes": 37068
+      },
+      {
+        "name": "numpy",
+        "bytes": 2823762
+      },
+      {
+        "name": "packaging",
+        "bytes": 100225
+      },
+      {
+        "name": "pillow",
+        "bytes": 1037865
+      },
+      {
+        "name": "pyparsing",
+        "bytes": 107717
+      },
+      {
+        "name": "python-dateutil",
+        "bytes": 229892
+      },
+      {
+        "name": "pytz",
+        "bytes": 509225
+      },
+      {
+        "name": "six",
+        "bytes": 11050
+      }
+    ],
+    "totalBytes": 12736174,
+    "files": [
+      "matplotlib-3.8.4-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "contourpy-1.3.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "cycler-0.12.1-py3-none-any.whl",
+      "fonttools-4.56.0-py3-none-any.whl",
+      "kiwisolver-1.4.8-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "packaging-26.2-py3-none-any.whl",
+      "pillow-11.3.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "pyparsing-3.2.1-py3-none-any.whl",
+      "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+      "pytz-2025.2-py2.py3-none-any.whl",
+      "six-1.17.0-py2.py3-none-any.whl"
+    ],
+    "descEn": "Plotting lines, bars and distributions; figures appear below the cell."
+  },
+  {
+    "name": "scipy",
+    "importName": "scipy",
+    "version": "1.14.1",
+    "desc": "حوسبة علمية وإحصاء متقدم فوق numpy: التوزيعات والتكامل والتحسين.",
+    "bytes": 16426457,
+    "deps": [
+      {
+        "name": "numpy",
+        "bytes": 2823762
+      }
+    ],
+    "totalBytes": 19250219,
+    "files": [
+      "scipy-1.14.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl"
+    ],
+    "descEn": "Advanced scientific computing and statistics on top of numpy: distributions, integration and optimization."
+  },
+  {
+    "name": "scikit-learn",
+    "importName": "sklearn",
+    "version": "1.7.0",
+    "desc": "تعلم آلي: التصنيف والانحدار والتجميع وأدوات تقييم النماذج.",
+    "bytes": 5627515,
+    "deps": [
+      {
+        "name": "joblib",
+        "bytes": 175431
+      },
+      {
+        "name": "numpy",
+        "bytes": 2823762
+      },
+      {
+        "name": "scipy",
+        "bytes": 16426457
+      },
+      {
+        "name": "threadpoolctl",
+        "bytes": 18414
+      }
+    ],
+    "totalBytes": 25071579,
+    "files": [
+      "scikit_learn-1.7.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "joblib-1.4.2-py3-none-any.whl",
+      "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "scipy-1.14.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "threadpoolctl-3.5.0-py3-none-any.whl"
+    ],
+    "descEn": "Machine learning: classification, regression, clustering and model evaluation tools."
+  },
+  {
+    "name": "sympy",
+    "importName": "sympy",
+    "version": "1.13.3",
+    "desc": "رياضيات رمزية: التفاضل والتكامل وحل المعادلات بالرموز.",
+    "bytes": 4119974,
+    "deps": [
+      {
+        "name": "mpmath",
+        "bytes": 418000
+      }
+    ],
+    "totalBytes": 4537974,
+    "files": [
+      "sympy-1.13.3-py3-none-any.whl",
+      "mpmath-1.3.0-py3-none-any.whl"
+    ],
+    "descEn": "Symbolic mathematics: differentiation, integration and solving equations symbolically."
+  },
+  {
+    "name": "pillow",
+    "importName": "PIL",
+    "version": "11.3.0",
+    "desc": "فتح الصور وتحريرها: تغيير الحجم والقص والمرشحات.",
+    "bytes": 1037865,
+    "deps": [],
+    "totalBytes": 1037865,
+    "files": [
+      "pillow-11.3.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl"
+    ],
+    "descEn": "Opening and editing images: resizing, cropping and filters."
+  },
+  {
+    "name": "beautifulsoup4",
+    "importName": "bs4",
+    "version": "4.13.3",
+    "desc": "تحليل صفحات HTML واستخراج البيانات منها.",
+    "bytes": 104396,
+    "deps": [
+      {
+        "name": "soupsieve",
+        "bytes": 36185
+      },
+      {
+        "name": "typing-extensions",
+        "bytes": 44613
+      }
+    ],
+    "totalBytes": 185194,
+    "files": [
+      "beautifulsoup4-4.13.3-py3-none-any.whl",
+      "soupsieve-2.6-py3-none-any.whl",
+      "typing_extensions-4.15.0-py3-none-any.whl"
+    ],
+    "descEn": "Parsing HTML pages and extracting data from them."
+  },
+  {
+    "name": "networkx",
+    "importName": "networkx",
+    "version": "3.4.2",
+    "desc": "الرسوم الشبكية: العقد والحواف وخوارزميات أقصر مسار، مع الرسم عبر matplotlib.",
+    "bytes": 1028953,
+    "deps": [
+      {
+        "name": "contourpy",
+        "bytes": 117168
+      },
+      {
+        "name": "cycler",
+        "bytes": 8321
+      },
+      {
+        "name": "decorator",
+        "bytes": 9167
+      },
+      {
+        "name": "fonttools",
+        "bytes": 1089800
+      },
+      {
+        "name": "kiwisolver",
+        "bytes": 37068
+      },
+      {
+        "name": "matplotlib",
+        "bytes": 6664081
+      },
+      {
+        "name": "numpy",
+        "bytes": 2823762
+      },
+      {
+        "name": "packaging",
+        "bytes": 100225
+      },
+      {
+        "name": "pillow",
+        "bytes": 1037865
+      },
+      {
+        "name": "pyparsing",
+        "bytes": 107717
+      },
+      {
+        "name": "python-dateutil",
+        "bytes": 229892
+      },
+      {
+        "name": "pytz",
+        "bytes": 509225
+      },
+      {
+        "name": "setuptools",
+        "bytes": 953457
+      },
+      {
+        "name": "six",
+        "bytes": 11050
+      }
+    ],
+    "totalBytes": 14727751,
+    "files": [
+      "networkx-3.4.2-py3-none-any.whl",
+      "contourpy-1.3.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "cycler-0.12.1-py3-none-any.whl",
+      "decorator-5.2.1-py3-none-any.whl",
+      "fonttools-4.56.0-py3-none-any.whl",
+      "kiwisolver-1.4.8-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "matplotlib-3.8.4-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "packaging-26.2-py3-none-any.whl",
+      "pillow-11.3.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl",
+      "pyparsing-3.2.1-py3-none-any.whl",
+      "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+      "pytz-2025.2-py2.py3-none-any.whl",
+      "setuptools-76.0.0-py3-none-any.whl",
+      "six-1.17.0-py2.py3-none-any.whl"
+    ],
+    "descEn": "Network graphs: nodes, edges and shortest-path algorithms, drawable with matplotlib."
+  },
+  {
+    "name": "sqlite3",
+    "importName": "sqlite3",
+    "version": "1.0.0",
+    "desc": "قواعد بيانات SQLite محلية: جداول واستعلامات SQL دون خادم.",
+    "bytes": 560803,
+    "deps": [],
+    "totalBytes": 560803,
+    "files": [
+      "sqlite3-1.0.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl"
+    ],
+    "descEn": "Local SQLite databases: tables and SQL queries without a server."
+  }
+]

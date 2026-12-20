@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.alief.saturnnotebook">
+
+    <!-- Only for downloading optional libraries (numpy, pandas, ...) once,
+         on explicit user request from the library manager. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Tiny haptic tick when pressing buttons (can be turned off in settings). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:label="Saturn Notebook"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:usesCleartextTraffic="false"
+        android:allowBackup="true"
+        android:supportsRtl="true"
+        android:hardwareAccelerated="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Open .ipynb from Telegram / WhatsApp / file managers.
+                 Those apps send varied or */* MIME types, so accept
+                 everything and let the app validate the notebook. -->
+            <intent-filter android:label="Saturn Notebook">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+
+            <!-- Same, for senders that pass a null MIME type: match the
+                 .ipynb extension in the path instead. -->
+            <intent-filter android:label="Saturn Notebook">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" android:host="*"
+                      android:pathPattern=".*\\.ipynb" />
+                <data android:scheme="content" android:host="*"
+                      android:pathPattern=".*\\..*\\.ipynb" />
+                <data android:scheme="file" android:host="*"
+                      android:pathPattern=".*\\.ipynb" />
+                <data android:scheme="file" android:host="*"
+                      android:pathPattern=".*\\..*\\.ipynb" />
+            </intent-filter>
+
+            <!-- Receive via Share when "Open with" is hidden. No scheme:
+                 ACTION_SEND carries the file in EXTRA_STREAM, not data. -->
+            <intent-filter android:label="Saturn Notebook">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

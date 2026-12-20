@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Saturn Notebook</title>
+<link rel="stylesheet" href="vendor/codemirror.min.css">
+<link rel="stylesheet" href="vendor/theme-dracula.min.css">
+<link rel="stylesheet" href="vendor/theme-eclipse.min.css">
+<link rel="stylesheet" href="vendor/theme-solarized.min.css">
+<link rel="stylesheet" href="vendor/theme-material-palenight.min.css">
+<link rel="stylesheet" href="vendor/theme-monokai.min.css">
+<link rel="stylesheet" href="vendor/theme-material-darker.min.css">
+<link rel="stylesheet" href="vendor/theme-base16-dark.min.css">
+<link rel="stylesheet" href="vendor/theme-gruvbox-dark.min.css">
+<link rel="stylesheet" href="styles.css">
+<body data-theme="dracula">
+
+<div id="bootOverlay">
+  <img class="boot-icon" src="icon.jpg" alt="">
+  <div style="font-size:20px;font-weight:800" data-i18n="appName">Saturn Notebook</div>
+  <div class="spinner"></div>
+  <div id="bootMsg" data-i18n="bootMsg">جارٍ تهيئة بيئة بايثون محلياً…<br>قد يستغرق التشغيل الأول بضع ثوانٍ، ثم يعمل التطبيق دون اتصال بالإنترنت.</div>
+</div>
+
+<header>
+  <div class="title-row">
+    <button id="btnMenu" aria-label="القائمة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></button>
+    <img class="logo-img" src="icon.jpg" alt="">
+    <input id="nbName" value="دفتري الأول.ipynb" spellcheck="false" dir="auto" aria-label="اسم الدفتر">
+    <span class="status booting" id="pyStatus"><span class="pulse-dot" aria-hidden="true"></span>جارٍ تهيئة بايثون…</span>
+    <span class="saved-state" id="savedState"></span>
+    <button id="btnSearch" class="hdr-btn" data-i18n-title="search" title="بحث في الدفتر" aria-label="بحث في الدفتر"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+  </div>
+  <div id="searchBar" hidden>
+    <input id="searchInput" type="search" dir="auto" autocomplete="off"
+      data-i18n-ph="searchPlaceholder" placeholder="بحث في الخلايا والمخرجات…" aria-label="بحث في الدفتر">
+    <span id="searchCount" class="search-count mono">0 / 0</span>
+    <button id="searchPrev" class="search-btn" data-i18n-title="searchPrev" title="النتيجة السابقة" aria-label="النتيجة السابقة">↑</button>
+    <button id="searchNext" class="search-btn" data-i18n-title="searchNext" title="النتيجة التالية" aria-label="النتيجة التالية">↓</button>
+    <button id="searchClose" class="search-btn" data-i18n-title="searchClose" title="إغلاق البحث" aria-label="إغلاق البحث">✕</button>
+  </div>
+</header>
+
+<div id="drawerScrim"></div>
+<aside id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <img src="icon.jpg" alt="">
+    <div class="app-title" data-i18n="appName">Saturn Notebook</div>
+    <div class="app-ver">Saturn Notebook · v3.2.0</div>
+  </div>
+
+  <div class="drawer-section" data-i18n="secNotebook">الدفتر</div>
+  <button class="menu-item" id="btnToc"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg></span><span data-i18n="toc">فهرس الدفتر</span></button>
+  <button class="menu-item" id="btnMyNotebooks"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="myNotebooks">دفاتري</span></button>
+  <button class="menu-item" id="btnOpen"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span data-i18n="open">فتح ملف .ipynb</span></button>
+  <button class="menu-item" id="btnSave"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></span><span data-i18n="save">حفظ الدفتر</span></button>
+  <button class="menu-item" id="btnNew"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg></span><span data-i18n="new">دفتر جديد</span></button>
+  <button class="menu-item" id="btnSample"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span data-i18n="sample">مثال تعليمي</span></button>
+  <button class="menu-item" id="btnClearOut"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span><span data-i18n="clearOut">مسح المخرجات</span></button>
+  <button class="menu-item" id="btnRestart"><span class="mi-icon">↻</span><span data-i18n="restart">إعادة تشغيل النواة</span></button>
+  <button class="menu-item" id="btnImportData"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span><span data-i18n="importData">استيراد ملف بيانات (CSV / Excel)</span></button>
+  <button class="menu-item" id="btnExportFiles"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span><span data-i18n="exportFiles">تصدير ملفات النتائج</span></button>
+  <button class="menu-item" id="btnFoldAll"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15l5 5 5-5"/><path d="M7 9l5-5 5 5"/></svg></span><span data-i18n="foldAll">طي / توسيع جميع الخلايا</span></button>
+
+  <div class="drawer-section" data-i18n="secSettings">الإعدادات</div>
+  <button class="menu-item" id="btnLibs"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span><span data-i18n="libraries">المكتبات</span></button>
+  <button class="menu-item" id="btnTheme"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span data-i18n="theme">المظهر</span></button>
+  <button class="menu-item" id="btnSettings"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg></span><span data-i18n="settings">المحرر والعرض</span></button>
+  <div class="drawer-section" data-i18n="language">اللغة · Language</div>
+  <div class="lang-seg">
+    <button class="lang-btn" data-lang="ar">العربية</button>
+    <button class="lang-btn" data-lang="en">English</button>
+  </div>
+
+  <button class="menu-item" id="btnDiagnostics"><span class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span data-i18n="diagnostics">نسخ تقرير التشخيص</span></button>
+  <div class="drawer-section" data-i18n="credits">Credits</div>
+  <div class="credits">
+    <svg class="credits-saturn" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><ellipse cx="12" cy="12" rx="10" ry="3.1" transform="rotate(-16 12 12)"/></svg>
+    <div class="credits-app">Saturn Notebook</div>
+    <div class="credits-ver mono" id="creditsVersion">v3.2.0</div>
+    <div class="credits-desc" data-i18n="creditsDesc">بيئة بايثون ودفاتر Jupyter محلية دون اتصال</div>
+    <div class="credits-dev">
+      <div class="credits-dev-label" data-i18n="creditsDev">المطوّر</div>
+      <div class="credits-name">Abdulrahman Alief</div>
+    </div>
+    <div class="credits-tech">
+      <div class="credits-tech-title" data-i18n="creditsTech">التقنيات والتراخيص المفتوحة</div>
+      <div class="credits-tech-row"><span>Pyodide</span><span class="mono">MPL-2.0</span></div>
+      <div class="credits-tech-row"><span>CodeMirror</span><span class="mono">MIT</span></div>
+      <div class="credits-tech-row"><span>marked</span><span class="mono">MIT</span></div>
+      <div class="credits-tech-row"><span>JetBrains Mono</span><span class="mono">OFL</span></div>
+      <div class="credits-tech-row"><span>Noto Sans Arabic</span><span class="mono">OFL</span></div>
+    </div>
+  </div>
+</aside>
+
+<main id="cells"></main>
+
+<div id="completeBar" aria-label="autocomplete"></div>
+<div id="codeKeyboard" aria-label="code keyboard"></div>
+<button id="kbReturnBtn" title="لوحة مفاتيح الشيفرة" aria-label="لوحة مفاتيح الشيفرة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01"/><path d="M9 14h6"/></svg></button>
+
+<div id="bottomBar">
+  <button class="tbtn primary" id="btnRunAll" data-i18n="runAll">▶ تشغيل الكل</button>
+  <button class="tbtn" id="btnLibsBottom" data-i18n="librariesBtn">المكتبات</button>
+  <button class="tbtn" id="btnAddCell" data-i18n="addCell">＋ خلية</button>
+  <button class="tbtn" id="btnComplete" data-i18n="completeBtn">إكمال</button>
+</div>
+
+<!-- my notebooks workspace -->
+<div class="overlay" id="nbOverlay">
+  <div class="sheet">
+    <button class="sheet-close" data-close="nbOverlay">✕</button>
+    <h2 data-i18n="myNotebooksTitle">دفاتري</h2>
+    <div class="nb-actions">
+      <button class="tbtn primary" id="btnNbNew" data-i18n="newNotebookBtn">＋ دفتر جديد</button>
+      <button class="tbtn" id="btnNbOpen" data-i18n="openIpynbBtn">فتح ملف .ipynb</button>
+    </div>
+    <div id="nbList"></div>
+  </div>
+</div>
+
+<!-- library manager -->
+<div class="overlay" id="libOverlay">
+  <div class="sheet">
+    <button class="sheet-close" data-close="libOverlay">✕</button>
+    <h2 data-i18n="libTitle">مدير المكتبات</h2>
+    <div class="sub" data-i18n="libSub">تُحمَّل المكتبات مرة واحدة فقط عند الطلب وتُحفظ على جهازك للعمل دون اتصال. يعرض كل عنصر حجم التحميل الفعلي شاملاً الاعتماديات.</div>
+    <div id="pkgList"></div>
+    <div class="sub" id="libNote"></div>
+  </div>
+</div>
+
+<!-- themes -->
+<div class="overlay" id="themeOverlay">
+  <div class="sheet">
+    <button class="sheet-close" data-close="themeOverlay">✕</button>
+    <h2 data-i18n="themeTitle">اختيار المظهر</h2>
+    <div class="sub" data-i18n="themeSub">يغيّر المظهر ألوان التطبيق ومحرر الشيفرة معاً، ويُحفظ للتشغيل التالي.</div>
+    <div class="theme-grid" id="themeGrid"></div>
+  </div>
+</div>
+
+<!-- settings -->
+<div class="overlay" id="settingsOverlay">
+  <div class="sheet">
+    <button class="sheet-close" data-close="settingsOverlay">✕</button>
+    <h2 data-i18n="settingsTitle">المحرر والعرض</h2>
+    <div class="setting-row">
+      <label><span data-i18n="fontSize">حجم خط الشيفرة</span> <span class="mono" id="fontSizeVal"></span></label>
+      <input type="range" id="fontSizeRange" min="12" max="21" step="1">
+    </div>
+    <div class="setting-row">
+      <label><span data-i18n="uiScale">حجم الواجهة</span> <span class="mono" id="uiScaleVal"></span></label>
+      <input type="range" id="uiScaleRange" min="85" max="130" step="5">
+    </div>
+    <div class="setting-row" style="display:block">
+      <label data-i18n="buttonStyle">نمط الأزرار</label>
+      <div class="btn-style-grid" id="btnStyleGrid" style="margin-top:10px"></div>
+    </div>
+    <div class="setting-row">
+      <label data-i18n="autocomplete">الإكمال التلقائي</label>
+      <input type="checkbox" id="autocompleteChk" style="width:20px;height:20px;accent-color:var(--accent)">
+    </div>
+    <div class="setting-row">
+      <label data-i18n="codeKeyboard">لوحة مفاتيح الشيفرة</label>
+      <input type="checkbox" id="codeKbChk" style="width:20px;height:20px;accent-color:var(--accent)">
+    </div>
+    <div class="setting-row">
+      <label><span data-i18n="kbSize">حجم مفاتيح اللوحة</span> <span class="mono" id="kbSizeVal"></span></label>
+      <input type="range" id="kbSizeRange" min="85" max="125" step="5">
+    </div>
+    <div class="setting-row">
+      <label data-i18n="pressFx">الاستجابة اللمسية والصوتية</label>
+      <input type="checkbox" id="pressFxChk" style="width:20px;height:20px;accent-color:var(--accent)">
+    </div>
+    <div class="setting-row">
+      <label data-i18n="preloadLibs">تحميل المكتبات مسبقاً (تسريع أول تشغيل)</label>
+      <input type="checkbox" id="preloadLibsChk" style="width:20px;height:20px;accent-color:var(--accent)">
+    </div>
+    <div class="sub" style="margin:-4px 0 8px" data-i18n="preloadNote">ملاحظة: تُحمَّل المكتبات المخزّنة المستخدمة في الدفتر في الخلفية، ما يزيد استهلاك الذاكرة على الأجهزة الضعيفة.</div>
+    <div class="setting-row">
+      <label data-i18n="showCompleteBtn">إظهار زر الإكمال في الواجهة</label>
+      <input type="checkbox" id="showCompleteChk" style="width:20px;height:20px;accent-color:var(--accent)">
+    </div>
+    <div class="setting-row">
+      <label data-i18n="lineNumbers">أرقام الأسطر</label>
+      <input type="checkbox" id="lineNumbersChk" style="width:20px;height:20px;accent-color:var(--accent)">
+    </div>
+    <div class="setting-row">
+      <label data-i18n="language">اللغة · Language</label>
+      <div class="lang-seg" style="margin:0;min-width:170px">
+        <button class="lang-btn" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="sub" style="margin-top:12px" data-i18n="shortcuts">اختصارات: <span class="mono" dir="ltr">Shift+Enter</span> لتشغيل الخلية والانتقال إلى التالية، و<span class="mono" dir="ltr">Ctrl+Enter</span> للتشغيل والبقاء في الخلية نفسها. يُحفظ الدفتر تلقائياً على الجهاز أثناء الكتابة.</div>
+  </div>
+</div>
+
+<div class="overlay" id="exportOverlay">
+  <div class="sheet">
+    <button class="sheet-close" data-close="exportOverlay">✕</button>
+    <h2 data-i18n="exportTitle">ملفات النتائج</h2>
+    <div class="sub" data-i18n="exportSub">تظهر هنا الملفات المحفوظة من الشيفرة، مثل df.to_excel("clean.xlsx")، لتنزيلها إلى الجهاز.</div>
+    <div id="exportList"></div>
+  </div>
+</div>
+
+<!-- table of contents -->
+<div class="overlay" id="tocOverlay">
+  <div class="sheet">
+    <button class="sheet-close" data-close="tocOverlay">✕</button>
+    <h2 data-i18n="toc">فهرس الدفتر</h2>
+    <div id="tocList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="vendor/codemirror.min.js"></script>
+<script src="vendor/python.min.js"></script>
+<script src="vendor/xml.min.js"></script>
+<script src="vendor/markdown.min.js"></script>
+<script src="vendor/closebrackets.min.js"></script>
+<script src="vendor/matchbrackets.min.js"></script>
+<script src="vendor/active-line.min.js"></script>
+<script src="vendor/marked.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+*.keystore
+*.jks
+*.apk
+toolchain/
+downloads/
+build/
+dist/
+.DS_Store
